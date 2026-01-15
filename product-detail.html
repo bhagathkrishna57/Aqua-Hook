@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Aqua Hook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .detail-hero {
+            padding: 10rem 5% 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .product-gallery img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+        }
+
+        .product-info-panel h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-price {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-mute);
+            font-size: 0.9rem;
+        }
+
+        .spec-item i {
+            color: var(--primary);
+            width: 18px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 968px) {
+            .detail-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 8rem;
+            }
+
+            .specs-grid {
+                justify-content: center;
+            }
+
+            .detail-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html">
+            <img src="logo.png" alt="Aqua Hook" class="logo">
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#products">Products</a>
+            <a href="index.html#reviews">Reviews</a>
+        </div>
+        <div class="nav-search">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search Aqua Hook...">
+        </div>
+        <div class="nav-actions">
+            <a href="checkout.html" class="cart-icon">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-count">0</span>
+                <span class="cart-total-nav">₹0</span>
+            </a>
+            <button class="btn-primary-small" id="authBtn">Sign In</button>
+        </div>
+    </nav>
+
+    <main class="detail-hero">
+        <div class="product-gallery">
+            <div class="bestseller-label">#1 BESTSELLER</div>
+            <img id="detailImg" src="hero.png" alt="Product Image">
+        </div>
+        <div class="product-info-panel">
+            <div class="deal-badge">Limited Time Deal</div>
+            <h1 id="detailTitle">Aqua Hook Pro V2</h1>
+            <div class="detail-price" id="detailPrice">₹999</div>
+
+            <p id="detailDesc" style="line-height: 1.8; color: var(--text-mute);">
+                The most advanced fishing hook ever created. Crafted using military-spec titanium and
+                nanometer-sharp barbs, ensuring that once you hook your catch, it never gets away.
+                Optimized for both freshwater and saltwater conditions.
+            </p>
+
+            <table class="product-table">
+                <tr>
+                    <td>Material</td>
+                    <td>Aerospace Titanium Alloy</td>
+                </tr>
+                <tr>
+                    <td>Weight</td>
+                    <td>2.4 grams</td>
+                </tr>
+                <tr>
+                    <td>Coating</td>
+                    <td>UV Bioluminescent</td>
+                </tr>
+                <tr>
+                    <td>Durability</td>
+                    <td>Level 10 (Industrial)</td>
+                </tr>
+            </table>
+
+            <div class="trust-badges">
+                <div class="trust-item">
+                    <i data-lucide="truck"></i>
+                    <div>Free Delivery</div>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="refresh-cw"></i>
+                    <div>7 Days Replacement</div>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="lock"></i>
+                    <div>Secure Payment</div>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn-primary" id="detailAddToCart">Add to Cart</button>
+                <button class="btn-secondary" id="detailBuyNow">Buy Now</button>
+            </div>
+        </div>
+    </main>
+
+    <section class="related-products">
+        <h2 style="margin-bottom: 2rem;">People also bought</h2>
+        <div class="related-grid" id="relatedGrid">
+            <!-- Related items dynamic -->
+        </div>
+    </section>
+
+    <footer class="footer">
+        <!-- Reusing Index Footer -->
+        <p>&copy; 2025 Aqua Hook. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Dynamic Loading Logic
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || '1';
+
+        const products = {
+            "1": {
+                name: "Aqua Hook Pro V2",
+                price: 999,
+                desc: "The pinnacle of hook technology. Forged from aerospace-grade titanium with a triple-barb design for maximum security. Features our signature bioluminescent coating that charges in sunlight.",
+                img: "hero.png"
+            },
+            "2": {
+                name: "Aqua Line 500m",
+                price: 799,
+                desc: "Virtually invisible under water but strong as steel. Our fluorocarbon-coated braided line offers zero stretch and high abrasion resistance. Perfect for deep sea and river fishing.",
+                img: "line.png"
+            },
+            "3": {
+                name: "Pro Tackle Box",
+                price: 2499,
+                desc: "Keep your gear organized and protected. Waterproof, impact-resistant, and features a customized grid system. Comes with built-in UV sterilizers to keep your hooks in prime condition.",
+                img: "box.png"
+            },
+            "festive-combo": {
+                name: "Christmas & New Year Combo Deal",
+                price: 1999,
+                desc: "The ultimate 2025 fishing starter pack. Includes the Aqua Hook Pro V2, a spool of Aqua Line, and a limited edition festive carrying case. Everything you need for a legendary catch.",
+                img: "combo_offer.png"
+            }
+        };
+
+        const activeProduct = products[productId];
+        if (activeProduct) {
+            document.getElementById('detailTitle').textContent = activeProduct.name;
+            document.getElementById('detailPrice').textContent = '₹' + activeProduct.price.toLocaleString('en-IN');
+            document.getElementById('detailImg').src = activeProduct.img;
+            document.getElementById('detailDesc').textContent = activeProduct.desc;
+            document.title = activeProduct.name + " - Aqua Hook";
+
+            document.getElementById('detailAddToCart').onclick = () => {
+                cartItems.push({ id: productId, name: activeProduct.name, price: activeProduct.price });
+                updateCartUI();
+                alert('Added to cart!');
+            };
+
+            document.getElementById('detailBuyNow').onclick = () => {
+                cartItems = [{ id: productId, name: activeProduct.name, price: activeProduct.price }];
+                updateCartUI();
+                window.location.href = 'checkout.html';
+            };
+
+            // Related Products Logic
+            const relatedGrid = document.getElementById('relatedGrid');
+            Object.keys(products).forEach(id => {
+                if (id !== productId) {
+                    const p = products[id];
+                    const item = document.createElement('div');
+                    item.className = 'product-card glass';
+                    item.style.minWidth = '200px';
+                    item.innerHTML = `
+                        <div class="product-image-container" style="height: 150px;">
+                            <img src="${p.img}" alt="${p.name}" style="height: 100%; object-fit: contain;">
+                        </div>
+                        <div class="product-info" style="padding: 1rem;">
+                            <h4 style="font-size: 0.9rem;">${p.name}</h4>
+                            <p class="price" style="font-size: 1rem;">₹${p.price.toLocaleString('en-IN')}</p>
+                            <button class="btn-primary-small w-full mt-1" onclick="window.location.href='product-detail.html?id=${id}'">View</button>
+                        </div>
+                    `;
+                    relatedGrid.appendChild(item);
+                }
+            });
+        }
+
+        // Search redirection logic
+        document.querySelector('.search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = e.target.value.toLowerCase();
+                if (query.includes('hook')) window.location.href = 'product-detail.html?id=1';
+                else if (query.includes('line')) window.location.href = 'product-detail.html?id=2';
+                else if (query.includes('box')) window.location.href = 'product-detail.html?id=3';
+                else if (query.includes('combo')) window.location.href = 'product-detail.html?id=festive-combo';
+            }
+        });
+    </script>
+</body>
+
+</html>

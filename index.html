@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Hook - Premium Fishing Gear</title>
+    <meta name="description"
+        content="Experience the future of fishing with Aqua Hook. Precision engineered for the ultimate catch.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <img src="logo.png" alt="Aqua Hook" class="logo">
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#products">Products</a>
+            <a href="#reviews">Reviews</a>
+        </div>
+        <div class="nav-search">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search for hooks, reels, baits...">
+        </div>
+        <div class="nav-actions">
+            <a href="checkout.html" class="cart-icon">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-count">0</span>
+                <span class="cart-total-nav">₹0</span>
+            </a>
+            <button class="btn-primary-small" onclick="window.location.href='signin.html'">Sign In</button>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>The Future of <span class="gradient-text">Fishing</span></h1>
+            <p>Engineered for precision. Designed for the ultimate catch. Experience the unbreakable strength of Aqua
+                Hook.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToShop()">Order Now</button>
+                <button class="btn-primary" onclick="window.open('https://www.youtube.com/@AquaHook-v1h', '_blank')"><i
+                        data-lucide="play-circle" style="width: 18px; margin-right: 8px;"></i> Watch Video</button>
+                <button class="btn-instagram" onclick="window.open('https://www.instagram.com/aquahook.in/', '_blank')">
+                    <i data-lucide="instagram" style="width: 18px; margin-right: 8px;"></i> Order on Instagram
+                </button>
+            </div>
+            <div class="hero-socials">
+                <span>Join the Community:</span>
+                <a href="https://www.instagram.com/aquahook.in/" target="_blank" class="social-pill glass">
+                    <i data-lucide="instagram"></i> @aquahook.in
+                </a>
+                <a href="https://www.youtube.com/@AquaHook-v1h" target="_blank" class="social-pill glass">
+                    <i data-lucide="youtube"></i> AquaHook
+                </a>
+            </div>
+            <div class="trust-badges">
+                <span><i data-lucide="shield-check"></i> Lifetime Warranty</span>
+                <span><i data-lucide="truck"></i> Free Shipping Across India</span>
+                <span><i data-lucide="star"></i> 4.9/5 Rating</span>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glow-effect"></div>
+            <img src="hero.png" alt="Aqua Hook Premium Fishing Hook">
+            <div class="floating-card glass">
+                <div class="card-icon"><i data-lucide="zap"></i></div>
+                <div>
+                    <strong>Luminous Lure</strong>
+                    <span>Attracts consistently</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>Why Aqua Hook?</h2>
+            <p>Direct to Consumer. Professional Grade. No Retail Markup.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card glass">
+                <div class="icon-box"><i data-lucide="anchor"></i></div>
+                <h3>Titanium Core</h3>
+                <p>Forged from aerospace-grade titanium for 3x the strength of steel hooks.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="icon-box"><i data-lucide="droplets"></i></div>
+                <h3>Hydrodynamic</h3>
+                <p>Slices through water with zero resistance for perfect positioning.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="icon-box"><i data-lucide="eye"></i></div>
+                <h3>Smart Glow</h3>
+                <p>Bioluminescent coating builds charge from sunlight to glow deep underwater.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="festive-offer">
+        <div class="combo-banner glass">
+            <div class="combo-content">
+                <span class="festive-badge">Limited Time Offer</span>
+                <h2>Christmas & New Year <span class="gradient-text">Combo Deal</span></h2>
+                <p>Get the ultimate professional fishing kit. Everything you need for the perfect catch this season.</p>
+                <div class="combo-price">
+                    <span class="old-price">₹7,999</span>
+                    <span class="new-price">₹1,999</span>
+                </div>
+                <div class="combo-actions">
+                    <button class="btn-primary" onclick="setComboAndCheckout()">Order Now</button>
+                    <button class="btn-secondary add-to-cart" data-id="festive-combo" data-price="1999">Add to
+                        Cart</button>
+                    <button class="btn-instagram"
+                        onclick="window.open('https://www.instagram.com/aquahook.in/', '_blank')">
+                        <i data-lucide="instagram" style="width: 18px; margin-right: 8px;"></i> DM for Offer
+                    </button>
+                </div>
+            </div>
+            <div class="combo-image">
+                <img src="combo_offer.png" alt="Christmas New Year Combo">
+                <div class="festive-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="section-header">
+            <h2>Our Collection</h2>
+            <p>Equip yourself with the best.</p>
+        </div>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="bestseller-label">BESTSELLER</div>
+                    <img src="hero.png" alt="Aqua Hook Pro V2">
+                </div>
+                <div class="product-info">
+                    <h3>Aqua Hook Pro V2</h3>
+                    <p class="price">₹999</p>
+                    <div class="rating">
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <span>(128)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-primary add-to-cart" data-id="1" data-price="999">Add to Cart</button>
+                        <button class="btn-secondary buy-now">Buy Now</button>
+                    </div>
+                    <button class="btn-instagram w-full mt-1"
+                        onclick="window.open('https://www.instagram.com/aquahook.in/', '_blank')">
+                        <i data-lucide="instagram" style="width: 16px; margin-right: 8px;"></i> DM to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="line.png" alt="Aqua Line 500m">
+                </div>
+                <div class="product-info">
+                    <h3>Aqua Line 500m</h3>
+                    <p class="price">₹799</p>
+                    <div class="rating">
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="half"></i>
+                        <span>(84)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-primary add-to-cart" data-id="2" data-price="799">Add to Cart</button>
+                        <button class="btn-secondary buy-now">Buy Now</button>
+                    </div>
+                    <button class="btn-instagram w-full mt-1"
+                        onclick="window.open('https://www.instagram.com/aquahook.in/', '_blank')">
+                        <i data-lucide="instagram" style="width: 16px; margin-right: 8px;"></i> DM to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="bestseller-label" style="background: #2563eb; color: white;">HIGH RATED</div>
+                    <img src="box.png" alt="Pro Tackle Box">
+                </div>
+                <div class="product-info">
+                    <h3>Pro Tackle Box</h3>
+                    <p class="price">₹2,499</p>
+                    <div class="rating">
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <i data-lucide="star" class="filled"></i>
+                        <span>(42)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-primary add-to-cart" data-id="3" data-price="2499">Add to Cart</button>
+                        <button class="btn-secondary buy-now">Buy Now</button>
+                    </div>
+                    <button class="btn-instagram w-full mt-1"
+                        onclick="window.open('https://www.instagram.com/aquahook.in/', '_blank')">
+                        <i data-lucide="instagram" style="width: 16px; margin-right: 8px;"></i> DM to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trust" class="trust-section">
+        <div class="trust-content">
+            <h2>Experience Confidence</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <span class="number">10k+</span>
+                    <span class="label">Happy Anglers</span>
+                </div>
+                <div class="stat">
+                    <span class="number">5yr</span>
+                    <span class="label">Research & Dev</span>
+                </div>
+                <div class="stat">
+                    <span class="number">100%</span>
+                    <span class="label">Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+        <div class="section-header">
+            <h2>What Anglers Say</h2>
+        </div>
+        <div class="review-scroller">
+            <div class="review-card glass">
+                <div class="user-profile">
+                    <div class="avatar"><img src="rev1.png" alt="John Doe"></div>
+                    <div>
+                        <strong>John Doe</strong>
+                        <span class="verified">Verified Buyer</span>
+                    </div>
+                </div>
+                <p>"Ordered from Bangalore and it came in 2 days. The hook quality is unlike anything else in the
+                    market."</p>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-card glass">
+                <div class="user-profile">
+                    <div class="avatar"><img src="rev2.png" alt="Sarah M."></div>
+                    <div>
+                        <strong>Sarah M.</strong>
+                        <span class="verified">Verified Buyer</span>
+                    </div>
+                </div>
+                <p>"The glow feature actually works. I'm getting way more bites at dusk than my buddies. Highly
+                    recommend!"</p>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="review-card glass">
+                <div class="user-profile">
+                    <div class="avatar"><img src="rev3.png" alt="Robert K."></div>
+                    <div>
+                        <strong>Robert K.</strong>
+                        <span class="verified">Verified Buyer</span>
+                    </div>
+                </div>
+                <p>"Fast shipping and the packaging is premium. You can tell they care about quality."</p>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+        </div>
+
+        <div class="submit-review-section" style="margin-top: 3rem; text-align: center;">
+            <button class="btn-secondary" onclick="toggleReviewForm()" id="toggleReviewBtn">Share Your
+                Experience</button>
+            <div class="review-form-container glass" id="reviewForm"
+                style="display: none; max-width: 500px; margin: 2rem auto; padding: 2rem; text-align: left;">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Submit Your Rating</h3>
+                <form id="anglerReviewForm">
+                    <div class="rating-input"
+                        style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; color: var(--text-mute);">
+                        <span class="star-input" data-value="1" style="cursor: pointer;"><i
+                                data-lucide="star"></i></span>
+                        <span class="star-input" data-value="2" style="cursor: pointer;"><i
+                                data-lucide="star"></i></span>
+                        <span class="star-input" data-value="3" style="cursor: pointer;"><i
+                                data-lucide="star"></i></span>
+                        <span class="star-input" data-value="4" style="cursor: pointer;"><i
+                                data-lucide="star"></i></span>
+                        <span class="star-input" data-value="5" style="cursor: pointer;"><i
+                                data-lucide="star"></i></span>
+                        <input type="hidden" name="rating" id="reviewRating" value="0">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <input type="text" id="reviewerName" placeholder="Your Name" required
+                            style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <textarea id="reviewText" placeholder="How was your catch with Aqua Hook?" required
+                            style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white; min-height: 100px;"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label
+                            style="display: block; font-size: 0.8rem; color: var(--text-mute); margin-bottom: 0.5rem;">Add
+                            a photo of your catch (Optional)</label>
+                        <input type="file" id="reviewPhoto" accept="image/*"
+                            style="width: 100%; font-size: 0.8rem; color: var(--text-mute); cursor: pointer;">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <div class="ai-chat-window glass" id="aiChat">
+            <div class="ai-chat-header">
+                <div class="ai-status"></div>
+                <span>Aqua AI Assistant</span>
+                <button onclick="toggleAIChat()" class="close-chat">&times;</button>
+            </div>
+            <div class="ai-chat-body" id="aiChatBody">
+                <div class="ai-message bot">
+                    Hello angler! I'm Aqua AI. Need help picking the right gear for your next trip? 🎣
+                </div>
+            </div>
+            <div class="ai-chat-footer">
+                <input type="text" id="aiInput" placeholder="Ask about gear, baits, or locations..."
+                    onkeypress="handleAIKey(event)">
+                <button onclick="sendAIMessage()"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+        <button class="ai-toggle-btn" onclick="toggleAIChat()">
+            <div class="ai-icon-container">
+                <i data-lucide="sparkles"></i>
+                <div class="ai-pulse"></div>
+            </div>
+            <span>Ask Aqua AI</span>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>AQUA HOOK</h3>
+                <p>Redefining the sport of fishing with technology and precision.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/aquahook.in/" target="_blank" aria-label="Instagram"><i
+                            data-lucide="instagram"></i></a>
+                    <a href="https://www.youtube.com/@AquaHook-v1h" target="_blank" aria-label="YouTube"><i
+                            data-lucide="youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Catalog</h4>
+                <a href="#">Hooks</a>
+                <a href="#">Lines</a>
+                <a href="#">Gear</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="signin.html">My Account</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="newsletter">
+                <h4>Stay Updated</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Aqua Hook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Product Quick View Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image-col">
+                    <img id="modalImg" src="" alt="">
+                </div>
+                <div class="modal-info-col">
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <div class="modal-rating" id="modalRating"></div>
+                    <p class="modal-desc" id="modalDesc"></p>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="modalAddToCart">Add to Cart</button>
+                        <button class="btn-secondary" id="modalBuyNow">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
